@@ -22,6 +22,13 @@ use arti_client::DataStream;
 use futures::{AsyncRead, AsyncWrite};
 use tokio::io::{AsyncRead as TokioAsyncRead, AsyncWrite as TokioAsyncWrite, ReadBuf};
 
+/// A connection through Tor, as [`TorTransport`](crate::TorTransport) hands it to libp2p.
+///
+/// It wraps Arti's `DataStream`, which reads and writes through tokio's I/O traits, and offers
+/// the `futures` crate's [`AsyncRead`] and [`AsyncWrite`], which libp2p reads and writes
+/// through. A dial that succeeds gives one, and so does an incoming connection on an onion
+/// service.
+/// [`From`] builds one from a `DataStream`.
 #[derive(Debug)]
 pub struct TokioTorStream {
     inner: DataStream,

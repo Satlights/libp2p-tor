@@ -84,6 +84,11 @@ mod provider;
 use address::{dangerous_extract, safe_extract};
 pub use provider::TokioTorStream;
 
+/// An error from Arti, the Tor client the transport runs on: `arti_client::Error`.
+///
+/// [`TorTransport::bootstrapped`], [`TorTransport::from_builder`] and
+/// [`TorTransport::bootstrap`] return it. A dial that fails in Arti returns it inside
+/// [`TorTransportError::Client`].
 pub type TorError = arti_client::Error;
 
 type PendingUpgrade = BoxFuture<'static, Result<TokioTorStream, TorTransportError>>;
@@ -122,6 +127,15 @@ pub enum AddressConversion {
     IpAndDns,
 }
 
+/// A libp2p transport that connects to peers through the Tor network, using an Arti client.
+///
+/// It dials an onion address, or a DNS name with a TCP port. With
+/// [`conversion_mode`](Self::conversion_mode) set to [`AddressConversion::IpAndDns`], it also
+/// dials an IP address with a TCP port. It refuses any other address.
+///
+/// It listens only with the `listen-onion-service` feature, and only on an onion service
+/// added first with `add_onion_service`. Without the feature, it refuses every address it is
+/// asked to listen on.
 pub struct TorTransport {
     pub conversion_mode: AddressConversion,
 
@@ -231,6 +245,11 @@ impl TorTransport {
     }
 }
 
+/// The error of a [`TorTransport`]: a failed dial, or a failed incoming connection on an
+/// onion service.
+///
+/// A failure in Arti, the Tor client, is [`Client`](Self::Client). The other variants exist
+/// only with the `listen-onion-service` feature, for the onion services.
 #[derive(Debug, Error)]
 pub enum TorTransportError {
     #[error(transparent)]

@@ -221,7 +221,7 @@ impl TorTransport {
     ///
     /// # Returns
     /// Returns the Multiaddr of the onion address that the transport can be instructed to listen on
-    /// To actually listen on the address, you need to call [`listen_on`] with the returned address
+    /// To actually listen on the address, you need to call [`listen_on`](Transport::listen_on) with the returned address
     ///
     /// # Errors
     /// Returns an error if we cannot get the onion address of the service

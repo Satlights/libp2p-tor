@@ -1,3 +1,6 @@
+# An empty workspace, so cargo never climbs to a workspace above this crate.
+[workspace]
+
 [package]
 name = "libp2p-community-tor"
 version = "0.5.0"
